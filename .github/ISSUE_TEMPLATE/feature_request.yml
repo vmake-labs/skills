@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest an improvement to an existing skill or the installation experience.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public.** Use fictional examples. Remove credentials, sign-in links, signed URLs, session or task IDs, local paths and private media.
+        [Report security concerns privately](https://github.com/vmake-labs/skills/security/policy).
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Affected skill
+      options:
+        - vmake-dynamic-caption
+        - vmake-image-remove-watermark
+        - vmake-image-repair
+        - vmake-smart-montage
+        - vmake-video-remove-subtitle
+        - vmake-video-remove-watermark
+        - vmake-video-repair
+        - Installation or repository
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What gets in your way today?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What should happen instead?
+      description: Include an example prompt or command.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How would you verify the improvement?
+      description: Describe a result you could check.
+    validations:
+      required: true

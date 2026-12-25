@@ -1,5 +1,8 @@
 # Vmake Skills
 
+[![Validate skills](https://github.com/vmake-labs/skills/actions/workflows/validate-skills.yml/badge.svg?branch=main)](https://github.com/vmake-labs/skills/actions/workflows/validate-skills.yml)
+[![Install smoke test](https://github.com/vmake-labs/skills/actions/workflows/install-smoke-test.yml/badge.svg?branch=main)](https://github.com/vmake-labs/skills/actions/workflows/install-smoke-test.yml)
+
 Edit photos and videos in Codex with seven skills powered by the [Vmake CLI](https://www.npmjs.com/package/vmake-labs-cli). Choose a skill, point it at your media, and describe the result you want.
 
 ## Quick start
@@ -15,6 +18,12 @@ npx skills add vmake-labs/skills --skill vmake-video-repair -a codex
 ```
 
 To browse the full list before installing, run `npx skills add vmake-labs/skills --list`.
+
+To install all skills in the current project, run the following command.
+
+```sh
+npx skills add vmake-labs/skills --skill '*' -a codex -y
+```
 
 ### 2. Set up the CLI
 
@@ -53,6 +62,12 @@ Smart montage accepts 1–20 images or videos. Review the proposed edit in Codex
 - **Codex cannot find the skill.** Check that you installed it in the current project, then start a new session.
 - **The terminal cannot find `vmake`.** Check that npm's global executables are on your `PATH`, then run `vmake --version` and `vmake --help`.
 - **Sign-in expired.** Run `vmake auth login` again and verify the connection with `vmake auth status --check`.
+
+## Feedback and contributions
+
+- [Report a bug, suggest an improvement or propose a skill](https://github.com/vmake-labs/skills/issues/new/choose). Use fictional examples and remove private data.
+- [Read the contribution guide](CONTRIBUTING.md) and [run the local checks](docs/README.md).
+- [Report a security concern privately](SECURITY.md) or [contact Vmake support](https://vmake.ai/contact-us) for account and billing questions.
 
 ## License
 

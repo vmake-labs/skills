@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security concern
+    url: https://github.com/vmake-labs/skills/security/policy
+    about: Read how to report vulnerabilities privately.
+  - name: Contact Vmake support
+    url: https://vmake.ai/contact-us
+    about: Get help with account access, billing or private processing jobs.

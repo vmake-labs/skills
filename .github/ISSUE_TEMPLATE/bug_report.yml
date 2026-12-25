@@ -1,0 +1,89 @@
+name: Bug report
+description: Report an installation problem or unexpected skill behavior.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public.** Use fictional examples. Remove credentials, sign-in links, signed URLs, session or task IDs, local paths and private media.
+        [Report security concerns privately](https://github.com/vmake-labs/skills/security/policy).
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Affected skill
+      options:
+        - vmake-dynamic-caption
+        - vmake-image-remove-watermark
+        - vmake-image-repair
+        - vmake-smart-montage
+        - vmake-video-remove-subtitle
+        - vmake-video-remove-watermark
+        - vmake-video-repair
+        - Installation or repository
+        - Other or unsure
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did the problem occur?
+      options:
+        - Installation or discovery
+        - Sign-in
+        - Choosing a skill
+        - Running a task
+        - Results or downloads
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Agent and version
+      placeholder: Codex and its version, or the terminal used for installation
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+    validations:
+      required: true
+  - type: input
+    id: cli
+    attributes:
+      label: Vmake CLI version
+      description: Run `vmake --version` or enter "unavailable" if installation failed.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Skill version or commit
+      description: Copy just the version from SKILL.md or the commit from skills-lock.json, if available.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the command or prompt and a short description of the input.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted error message
+      description: Include only the relevant lines. Omit full logs and all links.
+      render: text

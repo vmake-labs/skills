@@ -1,0 +1,38 @@
+name: New skill proposal
+description: Propose a media workflow that the existing skills do not cover.
+title: "[New skill] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public.** Use fictional examples. Remove credentials, sign-in links, signed URLs, session or task IDs, local paths and private media.
+        [Report security concerns privately](https://github.com/vmake-labs/skills/security/policy).
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to create or change?
+      description: Describe the task and who needs it.
+    validations:
+      required: true
+  - type: textarea
+    id: prompts
+    attributes:
+      label: What would you ask the agent?
+      description: Give one or two prompts in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Why does this need a separate skill?
+      description: Identify the closest existing skill and explain when the agent should still choose it.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example input and expected output
+      description: Describe a fictional input, the desired output and how to judge success.
+    validations:
+      required: true

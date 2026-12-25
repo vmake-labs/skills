@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+.agents/
+.codex/
+skills-lock.json
+*.log
+.env
+.env.*
+.npmrc
+*.pem
+*.key
