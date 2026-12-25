@@ -44,7 +44,7 @@ for (const [label, file, from, to, error] of [
   ["missing agent badge", "README.md", /^\[!\[Supported agent\].*$/m, "", /agent badge/],
   ["wrong feedback link", "README.md", "issues/new/choose", "issues", /feedback badge/],
   ["duplicate badge", "README.md", /^\[!\[Available skills\].*$/m, "$&\n$&", /skills badge/],
-  ["extra workflow badge", "README.md", "# Vmake Skills", "$&\n\n[![CI](https://github.com/example/ci/badge.svg)](https://github.com/example/ci)", /five badges/],
+  ["extra workflow badge", "README.md", /^# .+$/m, "$&\n\n[![CI](https://github.com/example/ci/badge.svg)](https://github.com/example/ci)", /five badges/],
 ]) {
   test(label, t => {
     const dir = fixture(t);

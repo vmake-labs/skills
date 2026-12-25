@@ -8,7 +8,7 @@ npm run validate
 npm test
 ```
 
-Validation and tests work offline once dependencies are installed. Run `npm run smoke` only for changes to skills or the installation process. It fetches a pinned Skills CLI from npm. No check signs in to Vmake, uploads media or runs a processing job.
+Validation and tests work offline once dependencies are installed. Run `npm run smoke` only for changes to skills or the installation process. It fetches a pinned Skills CLI from npm. No check signs in to Vmake Labs, uploads media or runs a processing job.
 
 ## What the checks cover
 
@@ -38,7 +38,7 @@ Validation checks for one linked badge per label and verifies each value and des
 For pull requests and pushes, the [change check](../scripts/install-changed.mjs) compares the PR against its merge base or the full push against the previous tip of `main`. It calls the [installation workflow](../.github/workflows/install-smoke-test.yml) only after validation passes and one of these changes is present.
 
 - A file under `skills/` was added, edited, renamed or removed.
-- The README commands for installing skills or the Vmake CLI changed.
+- The README commands for installing skills or the Vmake Labs CLI changed.
 - The installation script (`scripts/install-smoke-test.mjs`) or the `smoke` command in `package.json` changed.
 
 Changes limited to badges, prose, issue templates or repository details skip installation. Pull requests test the checkout. Qualifying pushes to `main` also install from GitHub and check the published commit in the lock file.

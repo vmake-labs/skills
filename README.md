@@ -1,4 +1,4 @@
-# Vmake Skills
+# Vmake Labs Skills
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Tested CLI version](https://img.shields.io/badge/CLI-0.1.14-green.svg)](https://www.npmjs.com/package/vmake-labs-cli)
@@ -6,11 +6,11 @@
 [![Supported agent](https://img.shields.io/badge/agent-Codex-000000.svg)](#quick-start)
 [![Feedback](https://img.shields.io/badge/feedback-Issues-5865F2?logo=github&logoColor=white)](https://github.com/vmake-labs/skills/issues/new/choose)
 
-Edit photos and videos in Codex with the [Vmake CLI](https://www.npmjs.com/package/vmake-labs-cli). Choose a skill, point it at your media, and describe the result you want.
+Edit photos and videos in Codex with the [Vmake Labs CLI](https://www.npmjs.com/package/vmake-labs-cli). Choose a skill, point it at your media, and describe the result you want.
 
 ## Quick start
 
-Use Node.js 24, npm, Git and a Vmake account. Run these commands from the project where you use Codex.
+Use Node.js 24, npm, Git and a Vmake Labs account. Run these commands from the project where you use Codex.
 
 ### 1. Install a skill
 
@@ -30,7 +30,7 @@ npx skills add vmake-labs/skills --skill '*' -a codex -y
 
 ### 2. Set up the CLI
 
-Skills provide instructions for Codex. Install the CLI separately to process media. If you already have the Vmake CLI, check `vmake --version` first. These skills target `0.1.14` and support versions from `0.1.11` up to (but excluding) `0.2.0`.
+Skills provide instructions for Codex. Install the CLI separately to process media. If you already have the Vmake Labs CLI, check `vmake --version` first. These skills target `0.1.14` and support versions from `0.1.11` up to (but excluding) `0.2.0`.
 
 ```sh
 npm install -g --include=optional vmake-labs-cli@0.1.14
@@ -38,7 +38,7 @@ vmake auth login
 vmake auth status --check
 ```
 
-Complete sign-in in your browser and check that the status is `connected`. The CLI uploads input files to Vmake for processing. Use media you have permission to upload and edit.
+Complete sign-in in your browser and check that the status is `connected`. The CLI uploads input files to Vmake Labs for processing. Use media you have permission to upload and edit.
 
 ### 3. Try it in Codex
 
@@ -70,8 +70,8 @@ Smart montage accepts 1–20 images or videos. Review the proposed edit in Codex
 
 - [Report a bug, suggest an improvement or propose a skill](https://github.com/vmake-labs/skills/issues/new/choose). Use fictional examples and remove private data.
 - [Read the contribution guide](CONTRIBUTING.md) and [run the local checks](docs/README.md).
-- [Report a security concern privately](SECURITY.md) or [contact Vmake support](https://vmake.ai/contact-us) for account and billing questions.
+- [Report a security concern privately](SECURITY.md) or [contact Vmake Labs support](https://vmake.ai/contact-us) for account and billing questions.
 
 ## License
 
-Vmake Skills is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Starii.
+Vmake Labs Skills is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Starii.
