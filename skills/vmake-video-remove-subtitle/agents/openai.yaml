@@ -1,0 +1,3 @@
+interface:
+  display_name: "Vmake Video Subtitle Remover"
+  short_description: "Remove burned-in subtitles or text overlays from a video and repair the covered frames."

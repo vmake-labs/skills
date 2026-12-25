@@ -1,0 +1,3 @@
+interface:
+  display_name: "Vmake Dynamic Captions"
+  short_description: "Add dynamic captions from video speech or an existing subtitle timeline. Use for automatic captions and captioned social videos."

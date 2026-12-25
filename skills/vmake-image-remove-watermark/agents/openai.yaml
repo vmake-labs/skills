@@ -1,0 +1,3 @@
+interface:
+  display_name: "Vmake Image Text & Watermark Remover"
+  short_description: "Remove text and text watermarks from a single image and repair the covered background."
