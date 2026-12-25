@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { installChanged } from "./install-changed.mjs";
 import { validate } from "./validate-skills.mjs";
 
 const root = join(import.meta.dirname, "..");
@@ -12,7 +14,7 @@ const form = ".github/ISSUE_TEMPLATE/bug_report.yml";
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), "vmake-check-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const path of ["skills", ".github", "docs", "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md"]) {
+  for (const path of ["skills", ".github", "docs", "scripts", "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md"]) {
     cpSync(join(root, path), join(dir, path), { recursive: true });
   }
   return dir;
@@ -35,6 +37,14 @@ for (const [label, file, from, to, error] of [
   ["invalid CLI host", skill + "/SKILL.md", 'cli-host: "codex"', 'cli-host: "other"', /CLI/],
   ["invalid agent", skill + "/agents/openai.yaml", "short_description:", "other:", /metadata/],
   ["missing catalog entry", "README.md", /^\| .*vmake-video-repair.*$/m, "", /catalog/],
+  ["stale skill count", "README.md", /badge\/skills-\d+-/, "badge/skills-999-", /skills badge/],
+  ["stale CLI badge", "README.md", /badge\/CLI-[\d.]+-/, "badge/CLI-99.0.0-", /CLI badge/],
+  ["changed license", "LICENSE", "MIT License", "Apache License", /license badge/],
+  ["wrong license badge", "README.md", "badge/license-MIT-", "badge/license-ISC-", /license badge/],
+  ["missing agent badge", "README.md", /^\[!\[Supported agent\].*$/m, "", /agent badge/],
+  ["wrong feedback link", "README.md", "issues/new/choose", "issues", /feedback badge/],
+  ["duplicate badge", "README.md", /^\[!\[Available skills\].*$/m, "$&\n$&", /skills badge/],
+  ["extra workflow badge", "README.md", "# Vmake Skills", "$&\n\n[![CI](https://github.com/example/ci/badge.svg)](https://github.com/example/ci)", /five badges/],
 ]) {
   test(label, t => {
     const dir = fixture(t);
@@ -67,4 +77,41 @@ test("symlinks cannot bring other files into a skill", t => {
   const dir = fixture(t);
   symlinkSync("SKILL.md", join(dir, skill, "alias.md"));
   assert.throws(() => validate(dir), /symlink/);
+});
+
+test("installation checks follow skill and install changes only", t => {
+  const dir = fixture(t);
+  const git = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8" }).trim();
+  git("init", "-q");
+  cpSync(join(root, "package.json"), join(dir, "package.json"));
+  git("add", ".");
+  const base = git("write-tree");
+  const readme = readFileSync(join(dir, "README.md"), "utf8");
+  const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+
+  for (const [file, text, expected] of [
+    ["README.md", readme.replace("blue.svg", "red.svg") + "\nMore details.", false],
+    ["docs/github-about.json", "{}", false],
+    [".github/ISSUE_TEMPLATE/bug_report.yml", "New form label", false],
+    ["scripts/install-smoke-test.mjs", "Updated installer", true],
+    ["package.json", JSON.stringify({ ...pkg, private: false }), false],
+    ["package.json", JSON.stringify({ scripts: { smoke: "node other.mjs" } }), true],
+    ["README.md", readme.replace("-a codex -y", "-a codex"), true],
+    ["README.md", readme.replace("npm install -g", "npm install"), true],
+    [skill + "/SKILL.md", "Updated instructions", true],
+    [skill + "/references/runtime.md", "Updated reference", true],
+    [skill + "/assets/icon.png", null, true],
+  ]) {
+    git("read-tree", base);
+    if (text === null) {
+      git("update-index", "--force-remove", file);
+    } else {
+      writeFileSync(join(dir, file), text);
+      git("add", "--", file);
+    }
+    const next = git("write-tree");
+    assert.notEqual(next, base);
+    assert.equal(installChanged(base, next, dir), expected, file);
+    assert.equal(installChanged(next, base, dir), expected, file);
+  }
 });

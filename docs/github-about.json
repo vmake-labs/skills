@@ -1,0 +1,20 @@
+{
+  "description": "Official Vmake agent skills for AI-powered video editing, image enhancement, watermark removal, and automatic captioning.",
+  "homepage": "https://vmake.ai",
+  "topics": [
+    "vmake",
+    "agent-skills",
+    "ai-skills",
+    "codex",
+    "codex-skills",
+    "cli",
+    "video-editing",
+    "image-editing",
+    "video-enhancement",
+    "image-enhancement",
+    "watermark-removal",
+    "subtitle-removal",
+    "auto-captioning",
+    "video-montage"
+  ]
+}

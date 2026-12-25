@@ -1,9 +1,12 @@
 # Vmake Skills
 
-[![Validate skills](https://github.com/vmake-labs/skills/actions/workflows/validate-skills.yml/badge.svg?branch=main)](https://github.com/vmake-labs/skills/actions/workflows/validate-skills.yml)
-[![Install smoke test](https://github.com/vmake-labs/skills/actions/workflows/install-smoke-test.yml/badge.svg?branch=main)](https://github.com/vmake-labs/skills/actions/workflows/install-smoke-test.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Tested CLI version](https://img.shields.io/badge/CLI-0.1.14-green.svg)](https://www.npmjs.com/package/vmake-labs-cli)
+[![Available skills](https://img.shields.io/badge/skills-7-blueviolet.svg)](#choose-a-skill)
+[![Supported agent](https://img.shields.io/badge/agent-Codex-000000.svg)](#quick-start)
+[![Feedback](https://img.shields.io/badge/feedback-Issues-5865F2?logo=github&logoColor=white)](https://github.com/vmake-labs/skills/issues/new/choose)
 
-Edit photos and videos in Codex with seven skills powered by the [Vmake CLI](https://www.npmjs.com/package/vmake-labs-cli). Choose a skill, point it at your media, and describe the result you want.
+Edit photos and videos in Codex with the [Vmake CLI](https://www.npmjs.com/package/vmake-labs-cli). Choose a skill, point it at your media, and describe the result you want.
 
 ## Quick start
 

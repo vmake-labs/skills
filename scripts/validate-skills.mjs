@@ -42,6 +42,7 @@ function checkSkill(files, name, cli) {
 
 function checkLinks(files) {
   const docs = new Map();
+  const badges = [];
   for (const [file, text] of files) {
     if (!file.endsWith(".md")) continue;
     const slugger = new GithubSlugger();
@@ -49,6 +50,9 @@ function checkLinks(files) {
     const links = [];
     marked.walkTokens(marked.lexer(text), token => {
       if (token.type === "heading") headings.add(slugger.slug(token.text));
+      if (file === "README.md" && token.type === "link" && token.tokens?.[0]?.type === "image") {
+        badges.push({ src: token.tokens[0].href, target: token.href });
+      }
       if (!["link", "image"].includes(token.type) || /^(https?:|mailto:)/i.test(token.href)) return;
       const [url, hash] = token.href.split("#");
       const relative = decodeURIComponent(url.split("?")[0]);
@@ -73,7 +77,28 @@ function checkLinks(files) {
   for (const file of files.keys()) {
     if (/^skills\/[^/]+\/references\//.test(file)) check(reached.has(file), `${file}: unreachable reference`);
   }
-  return docs.get("README.md").links.flatMap(({ dest }) => dest.match(/^skills\/([^/]+)\/SKILL\.md$/)?.[1] ?? []);
+  const catalog = docs.get("README.md").links.flatMap(({ dest }) => dest.match(/^skills\/([^/]+)\/SKILL\.md$/)?.[1] ?? []);
+  return { catalog, badges };
+}
+
+function checkBadges(badges, license, cli, count) {
+  const id = license?.match(/^(\S+) License\r?\n/)?.[1];
+  check(id, "LICENSE: expected a license name on the first line");
+  const expected = [
+    ["license", id, "LICENSE"],
+    ["CLI", cli, "https://www.npmjs.com/package/vmake-labs-cli"],
+    ["skills", count, "#choose-a-skill"],
+    ["agent", "Codex", "#quick-start"],
+    ["feedback", "Issues", "https://github.com/vmake-labs/skills/issues/new/choose"],
+  ];
+  for (const [label, value, target] of expected) {
+    const prefix = `https://img.shields.io/badge/${label}-`;
+    const matches = badges.filter(badge => badge.src.startsWith(prefix));
+    check(matches.length === 1 && matches[0].src.startsWith(`${prefix}${value}-`) && matches[0].target === target,
+      `README.md: expected one ${label} badge showing ${value} and linking to ${target}`);
+  }
+  const statusBadges = badges.filter(({ src }) => src.startsWith("https://img.shields.io/") || src.includes("/badge.svg"));
+  check(statusBadges.length === expected.length, "README.md: keep only the five badges for license, CLI, skills, agent and feedback");
 }
 
 function checkForms(files, catalog) {
@@ -112,14 +137,16 @@ export function validate(root) {
   check(names.length, "No skills found");
   for (const name of names) checkSkill(files, name, cli);
   const catalog = names.join();
-  check(checkLinks(files).sort().join() === catalog, "README.md: stale skill catalog");
+  const links = checkLinks(files);
+  check(links.catalog.sort().join() === catalog, "README.md: stale skill catalog");
+  checkBadges(links.badges, files.get("LICENSE"), cli, names.length);
   checkForms(files, catalog);
   return names;
 }
 
 if (import.meta.main) {
   try {
-    console.log(`Validated ${validate(process.cwd()).length} skills, links, issue forms and public files.`);
+    console.log(`Validated ${validate(process.cwd()).length} skills, badges, links, issue forms and public files.`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
