@@ -6,7 +6,11 @@
 [![Supported agent](https://img.shields.io/badge/agent-Codex-000000.svg)](#quick-start)
 [![Feedback](https://img.shields.io/badge/feedback-Issues-5865F2?logo=github&logoColor=white)](https://github.com/vmake-labs/skills/issues/new/choose)
 
-Edit photos and videos in Codex with the [Vmake Labs CLI](https://www.npmjs.com/package/vmake-labs-cli). Choose a skill, point it at your media, and describe the result you want.
+[Vmake Labs](https://vmake.ai) (formerly Vmake AI) is the ultimate AI social video studio that helps small businesses generate, enhance, and optimize videos to capture attention, build brands, and drive sales.
+
+This official repository contains seven agent skills that let Codex enhance videos and images, remove watermarks and burned-in subtitles, add animated captions, and turn photos and clips into a montage.
+
+Choose a skill, point it at your media, and describe the result you want. Codex runs the job through the [Vmake Labs CLI](https://www.npmjs.com/package/vmake-labs-cli) and returns the result.
 
 ## Quick start
 
@@ -48,17 +52,77 @@ Open a new Codex session in the project and replace the example path with your f
 
 ## Choose a skill
 
-| Skill | Example request |
-| --- | --- |
-| [vmake-video-repair](skills/vmake-video-repair/SKILL.md) | Improve the clarity of a blurry interview clip. |
-| [vmake-image-repair](skills/vmake-image-repair/SKILL.md) | Restore detail in a low-resolution product photo. |
-| [vmake-dynamic-caption](skills/vmake-dynamic-caption/SKILL.md) | Add animated captions based on the speech in my video. |
-| [vmake-video-remove-subtitle](skills/vmake-video-remove-subtitle/SKILL.md) | Erase subtitles burned into the footage. |
-| [vmake-video-remove-watermark](skills/vmake-video-remove-watermark/SKILL.md) | Remove my old logo from a video. |
-| [vmake-image-remove-watermark](skills/vmake-image-remove-watermark/SKILL.md) | Remove a text watermark from my photo and repair the background. |
-| [vmake-smart-montage](skills/vmake-smart-montage/SKILL.md) | Turn these photos and clips into a 20-second travel recap. |
+| Skill | What it does | Example request |
+| --- | --- | --- |
+| [vmake-video-repair](skills/vmake-video-repair/SKILL.md) | AI video enhancer | Improve the clarity of a blurry interview clip. |
+| [vmake-image-repair](skills/vmake-image-repair/SKILL.md) | AI image enhancer | Restore detail in a low-resolution product photo. |
+| [vmake-dynamic-caption](skills/vmake-dynamic-caption/SKILL.md) | Automatic caption generator | Add animated captions based on the speech in my video. |
+| [vmake-video-remove-subtitle](skills/vmake-video-remove-subtitle/SKILL.md) | Burned-in subtitle remover | Erase subtitles burned into the footage. |
+| [vmake-video-remove-watermark](skills/vmake-video-remove-watermark/SKILL.md) | Video watermark remover | Remove my old logo from a video. |
+| [vmake-image-remove-watermark](skills/vmake-image-remove-watermark/SKILL.md) | Image text and text-watermark remover | Remove a text watermark from my photo and repair the background. |
+| [vmake-smart-montage](skills/vmake-smart-montage/SKILL.md) | AI video montage maker | Turn these photos and clips into a 20-second travel recap. |
 
-Smart montage accepts 1–20 images or videos. Review the proposed edit in Codex and confirm the plan before generation.
+### Enhance a blurry video
+
+`vmake-video-repair` improves clarity and detail and reduces visual noise in one video. Use it for soft interview footage, low-resolution clips or noisy recordings. It does not process the audio track. For the web version, see [Vmake Labs Video Enhancer](https://vmake.ai/video-enhancer).
+
+### Enhance a photo or restore an old one
+
+`vmake-image-repair` improves the clarity and detail of one image. Use it for blurry photos, low-resolution product shots or old photographs. If you'd rather work in a browser, try [Vmake Labs Image Enhancer](https://vmake.ai/image-enhancer).
+
+### Add animated captions to a video
+
+`vmake-dynamic-caption` creates captions from the speech in a video or from an existing subtitle timeline. Use it for talking-head videos, social clips or a finished edit that needs captions. If you don't choose a caption style, the service picks one at random. To caption a video online, visit [Vmake Labs Caption Generator](https://vmake.ai/auto-generated-captions).
+
+### Remove burned-in subtitles from a video
+
+`vmake-video-remove-subtitle` finds subtitles or text that are part of the picture, removes them and repairs the covered frames. Use it to clean up footage before adding new captions, for example in another language. The web version is [Vmake Labs Subtitle Remover](https://vmake.ai/remove-subtitles-from-video).
+
+### Remove a watermark from a video
+
+`vmake-video-remove-watermark` removes watermark overlays from a video and repairs the frames. Use it to clean up your own footage, such as videos that carry an old logo. Only edit videos you own or have permission to change. You can do the same job online with [Vmake Labs Video Watermark Remover](https://vmake.ai/video-watermark-remover).
+
+### Remove text or a text watermark from an image
+
+`vmake-image-remove-watermark` removes text and text watermarks from one image and repairs the background. Use it to clean up text overlays on photos you own or have permission to change. To edit a photo in your browser, open [Vmake Labs Image Watermark Remover](https://vmake.ai/image-watermark-remover).
+
+### Turn photos and clips into a montage
+
+`vmake-smart-montage` combines 1–20 images or videos into one video. Use it for travel recaps, vlogs, talking-head edits or product stories. You can ask for a target length of 5–180 seconds. Review the proposed edit in Codex and confirm the plan before generation. To generate videos online from text or images, see [Vmake Labs AI Video Generator](https://vmake.ai/ai-video-generator).
+
+## Supported files
+
+These are the input limits in Vmake Labs CLI `0.1.14`.
+
+| Input | Formats | Maximum size | Other limits |
+| --- | --- | --- | --- |
+| Video | MP4, MOV, M4V, 3GP, AVI | 1,024 MB | 20 minutes; 2160 px short side; 4096 px long side |
+| Image | JPG, JPEG, PNG, WebP | 20 MB | 4096 px on the longest side |
+
+## FAQ
+
+### What is Vmake Labs?
+
+Vmake Labs (formerly Vmake AI) is the ultimate AI social video studio that helps small businesses generate, enhance, and optimize videos to capture attention, build brands, and drive sales. It is operated by Starii Tech Pty Ltd. You can use it on [vmake.ai](https://vmake.ai) or through its CLI, MCP server and API.
+
+### Which AI agents do these skills support?
+
+These skills are published and tested for Codex. To use Vmake Labs in ChatGPT, Claude, Gemini or Cursor, follow the [Vmake Labs MCP setup guide](https://vmake.ai/mcp).
+
+### What is the difference between the skills, CLI, MCP server and API?
+
+- **Skills** tell Codex how to complete a media task with the CLI.
+- **The CLI** uploads files and runs jobs from a terminal.
+- **The MCP server** connects Vmake Labs to AI assistants that support MCP.
+- **The API** lets developers add image and video processing to their own products. See the [developer documentation](https://vmake.ai/developers/docs/).
+
+### Are the skills free?
+
+The skills are free to install under the MIT License. Media processing runs on your Vmake Labs account and is subject to its plan and usage limits. See [current pricing](https://vmake.ai/pricing).
+
+### Are my files uploaded?
+
+Yes. The CLI uploads input files to Vmake Labs for processing and does not overwrite your originals. Read the [privacy policy](https://vmake.ai/privacy-policy) before you upload sensitive media.
 
 ## Troubleshooting
 
