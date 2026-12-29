@@ -1,8 +1,9 @@
 ---
 name: "vmake-video-remove-watermark"
 description: "Remove video watermarks and repair the obscured picture. Use when the user asks to remove a video watermark or clean up watermark overlays. Not for image watermarks or adding captions."
+compatibility: "Requires Node.js 20.3+, npm, network access, a Vmake Labs account and the vmake-labs-cli npm package."
 metadata:
-  version: "1.0.18"
+  version: "1.0.20"
   cli-host: "codex"
   cli-package: "vmake-labs-cli"
   cli-bin: "vmake"

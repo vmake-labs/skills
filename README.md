@@ -3,20 +3,40 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Tested CLI version](https://img.shields.io/badge/CLI-0.1.14-green.svg)](https://www.npmjs.com/package/vmake-labs-cli)
 [![Available skills](https://img.shields.io/badge/skills-7-blueviolet.svg)](#choose-a-skill)
-[![Supported agent](https://img.shields.io/badge/agent-Codex-000000.svg)](#quick-start)
+[![Supported agent](https://img.shields.io/badge/agent-Codex%20%2B%20Claude%20Code-000000.svg)](#quick-start)
 [![Feedback](https://img.shields.io/badge/feedback-Issues-5865F2?logo=github&logoColor=white)](https://github.com/vmake-labs/skills/issues/new/choose)
 
 [Vmake Labs](https://vmake.ai) (formerly Vmake AI) is the ultimate AI social video studio that helps small businesses generate, enhance, and optimize videos to capture attention, build brands, and drive sales.
 
-This official repository contains seven agent skills that let Codex enhance videos and images, remove watermarks and burned-in subtitles, add animated captions, and turn photos and clips into a montage.
+This official repository contains seven agent skills that let Codex and Claude Code enhance videos and images, remove watermarks and burned-in subtitles, add animated captions, and turn photos and clips into a montage.
 
-Choose a skill, point it at your media, and describe the result you want. Codex runs the job through the [Vmake Labs CLI](https://www.npmjs.com/package/vmake-labs-cli) and returns the result.
+Choose a skill, point it at your media, and describe the result you want. Your agent runs the job through the [Vmake Labs CLI](https://www.npmjs.com/package/vmake-labs-cli) and returns the result.
 
 ## Quick start
 
-Use Node.js 24, npm, Git and a Vmake Labs account. Run these commands from the project where you use Codex.
+Use Node.js 24, npm, Git and a Vmake Labs account. Choose one installation method for your agent, then set up the CLI.
 
-### 1. Install a skill
+### 1. Install the skills
+
+#### Claude Code
+
+If you already followed the [Vmake Labs setup prompt](https://vmake.ai/mcp), your project has the skills. Skip to [CLI setup](#2-set-up-the-cli) to check your installation. Installing the plugin alongside project skills can give you duplicate commands.
+
+**Plugin installation** (Claude Code 2.1.275 or later). Run this in Claude Code to install all seven skills from the Vmake Labs marketplace.
+
+```text
+/plugin install vmake-cli --marketplace vmake-labs/skills
+```
+
+Run `/reload-plugins` or start a new session. Type `/vmake-cli:vmake-video-repair` to select the video enhancer.
+
+**Project installation**. To install the skills just for your current project, run this in its directory instead.
+
+```sh
+npx skills add vmake-labs/skills --skill '*' -a claude-code -y
+```
+
+#### Codex
 
 Start with video enhancement, or replace `vmake-video-repair` with any skill name in the table below.
 
@@ -34,7 +54,7 @@ npx skills add vmake-labs/skills --skill '*' -a codex -y
 
 ### 2. Set up the CLI
 
-Skills provide instructions for Codex. Install the CLI separately to process media. If you already have the Vmake Labs CLI, check `vmake --version` first. These skills target `0.1.14` and support versions from `0.1.11` up to (but excluding) `0.2.0`.
+The skills use a separate CLI to process media. Run `vmake --version` first. Skip the npm installation if you already have a compatible version. These skills target `0.1.14` and support versions from `0.1.11` up to (but excluding) `0.2.0`.
 
 ```sh
 npm install -g --include=optional vmake-labs-cli@0.1.14
@@ -44,11 +64,11 @@ vmake auth status --check
 
 Complete sign-in in your browser and check that the status is `connected`. The CLI uploads input files to Vmake Labs for processing. Use media you have permission to upload and edit.
 
-### 3. Try it in Codex
+### 3. Try it in your agent
 
-Open a new Codex session in the project and replace the example path with your file.
+Open a new session in the project and replace the example path with your file.
 
-> Use $vmake-video-repair to improve the clarity of ./clips/interview.mp4. Keep the original and send me the result link.
+> Use Vmake Labs to improve the clarity of ./clips/interview.mp4. Keep the original and send me the result link.
 
 ## Choose a skill
 
@@ -88,7 +108,7 @@ Open a new Codex session in the project and replace the example path with your f
 
 ### Turn photos and clips into a montage
 
-`vmake-smart-montage` combines 1–20 images or videos into one video. Use it for travel recaps, vlogs, talking-head edits or product stories. You can ask for a target length of 5–180 seconds. Review the proposed edit in Codex and confirm the plan before generation. To generate videos online from text or images, see [Vmake Labs AI Video Generator](https://vmake.ai/ai-video-generator).
+`vmake-smart-montage` combines 1–20 images or videos into one video. Use it for travel recaps, vlogs, talking-head edits or product stories. You can ask for a target length of 5–180 seconds. Review the proposed edit and confirm the plan before generation. To generate videos online from text or images, see [Vmake Labs AI Video Generator](https://vmake.ai/ai-video-generator).
 
 ## Supported files
 
@@ -107,11 +127,11 @@ Vmake Labs (formerly Vmake AI) is the ultimate AI social video studio that helps
 
 ### Which AI agents do these skills support?
 
-These skills are published and tested for Codex. To use Vmake Labs in ChatGPT, Claude, Gemini or Cursor, follow the [Vmake Labs MCP setup guide](https://vmake.ai/mcp).
+Use the CLI skills with [Claude Code](#claude-code) or [Codex](#codex). For ChatGPT, Claude chat, Gemini or Cursor, follow the [Vmake Labs MCP setup guide](https://vmake.ai/mcp).
 
 ### What is the difference between the skills, CLI, MCP server and API?
 
-- **Skills** tell Codex how to complete a media task with the CLI.
+- **Skills** tell your agent how to complete a media task with the CLI.
 - **The CLI** uploads files and runs jobs from a terminal.
 - **The MCP server** connects Vmake Labs to AI assistants that support MCP.
 - **The API** lets developers add image and video processing to their own products. See the [developer documentation](https://vmake.ai/developers/docs/).
@@ -126,7 +146,8 @@ Yes. The CLI uploads input files to Vmake Labs for processing and does not overw
 
 ## Troubleshooting
 
-- **Codex cannot find the skill.** Check that you installed it in the current project, then start a new session.
+- **Claude Code cannot find the plugin.** Run `/plugin` to check that `vmake-cli@vmake-labs` is enabled, then run `/reload-plugins`.
+- **A project skill is missing.** Start a new session in the project where you installed it. In Claude Code, look under `.claude/skills/`.
 - **The terminal cannot find `vmake`.** Check that npm's global executables are on your `PATH`, then run `vmake --version` and `vmake --help`.
 - **Sign-in expired.** Run `vmake auth login` again and verify the connection with `vmake auth status --check`.
 

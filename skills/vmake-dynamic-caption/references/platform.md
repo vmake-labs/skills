@@ -18,7 +18,7 @@ vmake --version
 vmake --help
 ```
 
-The supported CLI target is Codex. If an older installation already uses the `vmake` command, use a separate installation directory and its absolute executable; do not overwrite it. If the user chooses a project-local installation, run these commands in that project:
+These skills support Codex and Claude Code through the Vmake Labs CLI. If an older installation already uses the `vmake` command, use a separate installation directory and its absolute executable; do not overwrite it. If the user chooses a project-local installation, run these commands in that project:
 
 ```bash
 npm i --include=optional vmake-labs-cli@0.1.14

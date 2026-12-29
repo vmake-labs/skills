@@ -1,8 +1,9 @@
 ---
 name: "vmake-image-repair"
 description: "Enhance the clarity and detail of a single image. Use for blurry photos, low-resolution images, or restoring the clarity of old photographs."
+compatibility: "Requires Node.js 20.3+, npm, network access, a Vmake Labs account and the vmake-labs-cli npm package."
 metadata:
-  version: "1.0.17"
+  version: "1.0.19"
   cli-host: "codex"
   cli-package: "vmake-labs-cli"
   cli-bin: "vmake"

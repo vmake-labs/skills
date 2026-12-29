@@ -41,7 +41,7 @@ body:
     id: host
     attributes:
       label: Agent and version
-      placeholder: Codex and its version, or the terminal used for installation
+      placeholder: Claude Code or Codex version and installation method (plugin or project skills)
     validations:
       required: true
   - type: input

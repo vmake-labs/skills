@@ -24,6 +24,10 @@ jobs:
           package-manager-cache: false
       - name: Install from this checkout
         run: npm run smoke
+      - name: Test the Claude Code marketplace in an isolated profile
+        run: |
+          npm install --prefix "$RUNNER_TEMP/claude-code" --no-audit --no-fund @anthropic-ai/claude-code@2.1.330
+          PATH="$RUNNER_TEMP/claude-code/node_modules/.bin:$PATH" npm run smoke:claude
       - name: Verify the published commit on GitHub
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: npm run smoke -- --github

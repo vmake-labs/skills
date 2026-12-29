@@ -88,7 +88,7 @@ function checkBadges(badges, license, cli, count) {
     ["license", id, "LICENSE"],
     ["CLI", cli, "https://www.npmjs.com/package/vmake-labs-cli"],
     ["skills", count, "#choose-a-skill"],
-    ["agent", "Codex", "#quick-start"],
+    ["agent", "Codex%20%2B%20Claude%20Code", "#quick-start"],
     ["feedback", "Issues", "https://github.com/vmake-labs/skills/issues/new/choose"],
   ];
   for (const [label, value, target] of expected) {
@@ -99,6 +99,26 @@ function checkBadges(badges, license, cli, count) {
   }
   const statusBadges = badges.filter(({ src }) => src.startsWith("https://img.shields.io/") || src.includes("/badge.svg"));
   check(statusBadges.length === expected.length, "README.md: keep only the five badges for license, CLI, skills, agent and feedback");
+}
+
+function checkMarketplace(files, readme) {
+  const file = ".claude-plugin/marketplace.json";
+  check(files.has(file), `${file}: missing marketplace`);
+  let market;
+  try {
+    market = JSON.parse(files.get(file));
+  } catch {
+    throw new Error(`${file}: invalid JSON`);
+  }
+  check(market?.name === "vmake-labs" && market.owner?.name === "Vmake Labs",
+    `${file}: invalid marketplace identity`);
+  const plugin = Array.isArray(market.plugins) && market.plugins.find(entry => entry?.name === "vmake-cli");
+  check(plugin && semver.valid(plugin.version), `${file}: missing vmake-cli or invalid version`);
+  check(plugin.source === "./skills" && Array.isArray(plugin.skills)
+    && plugin.skills.length === 1 && plugin.skills[0] === "./",
+    `${file}: vmake-cli must load all skills from ./skills only`);
+  check(readme.includes(`/plugin install ${plugin.name} --marketplace vmake-labs/skills`),
+    "README.md: missing /plugin install command");
 }
 
 function checkForms(files, catalog) {
@@ -140,13 +160,14 @@ export function validate(root) {
   const links = checkLinks(files);
   check(links.catalog.sort().join() === catalog, "README.md: stale skill catalog");
   checkBadges(links.badges, files.get("LICENSE"), cli, names.length);
+  checkMarketplace(files, readme);
   checkForms(files, catalog);
   return names;
 }
 
 if (import.meta.main) {
   try {
-    console.log(`Validated ${validate(process.cwd()).length} skills, badges, links, issue forms and public files.`);
+    console.log(`Validated ${validate(process.cwd()).length} skills, marketplace, badges, links, issue forms and public files.`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

@@ -1,8 +1,9 @@
 ---
 name: "vmake-smart-montage"
 description: "Turn 1-20 images, videos, or mixed inputs into a coherent video. Use for travel, visits, daily vlogs, talking-head montages, or product stories; image-only input is supported. Analyze and present the plan first, then generate after confirmation."
+compatibility: "Requires Node.js 20.3+, npm, network access, a Vmake Labs account and the vmake-labs-cli npm package."
 metadata:
-  version: "1.0.17"
+  version: "1.0.19"
   cli-host: "codex"
   cli-package: "vmake-labs-cli"
   cli-bin: "vmake"

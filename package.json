@@ -5,7 +5,8 @@
   "scripts": {
     "validate": "node scripts/validate-skills.mjs",
     "test": "node --test scripts/validate-skills.test.mjs",
-    "smoke": "node scripts/install-smoke-test.mjs"
+    "smoke": "node scripts/install-smoke-test.mjs",
+    "smoke:claude": "node scripts/install-smoke-test.mjs --claude"
   },
   "devDependencies": {
     "github-slugger": "2.0.0",

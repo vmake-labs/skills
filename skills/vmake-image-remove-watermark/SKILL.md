@@ -1,8 +1,9 @@
 ---
 name: "vmake-image-remove-watermark"
 description: "Remove text and text watermarks from a single image and repair the covered background. Use for text removal, text-watermark removal, or cleaning up text overlays."
+compatibility: "Requires Node.js 20.3+, npm, network access, a Vmake Labs account and the vmake-labs-cli npm package."
 metadata:
-  version: "1.0.17"
+  version: "1.0.19"
   cli-host: "codex"
   cli-package: "vmake-labs-cli"
   cli-bin: "vmake"

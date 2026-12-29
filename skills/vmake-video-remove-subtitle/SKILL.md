@@ -1,8 +1,9 @@
 ---
 name: "vmake-video-remove-subtitle"
 description: "Remove burned-in subtitles or text overlays from a video and repair the covered frames. Use when the user asks to remove video subtitles or clean up text in the picture. Not for adding or restyling captions, or for images."
+compatibility: "Requires Node.js 20.3+, npm, network access, a Vmake Labs account and the vmake-labs-cli npm package."
 metadata:
-  version: "1.0.18"
+  version: "1.0.20"
   cli-host: "codex"
   cli-package: "vmake-labs-cli"
   cli-bin: "vmake"

@@ -9,12 +9,13 @@ import { validate } from "./validate-skills.mjs";
 
 const root = join(import.meta.dirname, "..");
 const skill = "skills/vmake-video-repair";
+const marketplace = ".claude-plugin/marketplace.json";
 const form = ".github/ISSUE_TEMPLATE/bug_report.yml";
 
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), "vmake-check-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const path of ["skills", ".github", "docs", "scripts", "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md"]) {
+  for (const path of ["skills", ".claude-plugin", ".github", "docs", "scripts", "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md"]) {
     cpSync(join(root, path), join(dir, path), { recursive: true });
   }
   return dir;
@@ -24,7 +25,20 @@ test("published skills and feedback forms agree", t => {
   assert.ok(validate(fixture(t)).includes("vmake-video-repair"));
 });
 
+test("missing marketplace fails validation", t => {
+  const dir = fixture(t);
+  rmSync(join(dir, marketplace));
+  assert.throws(() => validate(dir), /marketplace/);
+});
+
 for (const [label, file, from, to, error] of [
+  ["malformed marketplace", marketplace, "{", "{invalid", /marketplace/],
+  ["wrong marketplace name", marketplace, '"vmake-labs"', '"other"', /marketplace/],
+  ["wrong plugin", marketplace, '"vmake-cli"', '"other"', /marketplace/],
+  ["invalid plugin version", marketplace, /"version": "[^"]+"/, '"version": "invalid"', /marketplace/],
+  ["plugin includes repository root", marketplace, '"./skills"', '"./"', /marketplace/],
+  ["wrong skill path", marketplace, '"./"', '"./other"', /marketplace/],
+  ["outdated plugin command", "README.md", "/plugin install vmake-cli", "/plugin install other", /plugin install/],
   ["invalid YAML", skill + "/SKILL.md", "metadata:", "metadata: [", /YAML/],
   ["mismatched name", skill + "/SKILL.md", "vmake-video-repair", "vmake-else", /name/],
   ["invalid version", skill + "/SKILL.md", /  version: .+/, "  version: bad", /version/],
@@ -93,6 +107,10 @@ test("installation checks follow skill and install changes only", t => {
     ["README.md", readme.replace("blue.svg", "red.svg") + "\nMore details.", false],
     ["docs/github-about.json", "{}", false],
     [".github/ISSUE_TEMPLATE/bug_report.yml", "New form label", false],
+    [marketplace, "{}", true],
+    [".github/workflows/install-smoke-test.yml", "Updated workflow", true],
+    ["README.md", readme.replace("/plugin install vmake-cli", "/plugin install other"), true],
+    ["package.json", JSON.stringify({ ...pkg, scripts: { ...pkg.scripts, "smoke:claude": "node other.mjs" } }), true],
     ["scripts/install-smoke-test.mjs", "Updated installer", true],
     ["package.json", JSON.stringify({ ...pkg, private: false }), false],
     ["package.json", JSON.stringify({ scripts: { smoke: "node other.mjs" } }), true],

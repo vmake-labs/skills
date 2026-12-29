@@ -1,8 +1,9 @@
 ---
 name: "vmake-dynamic-caption"
 description: "Create dynamic captions from video speech or an existing subtitle timeline. Use for automatic captions, talking-head captions, adding captions to a finished video, or changing caption styles. Not for erasing subtitles or text already in the picture."
+compatibility: "Requires Node.js 20.3+, npm, network access, a Vmake Labs account and the vmake-labs-cli npm package."
 metadata:
-  version: "1.0.19"
+  version: "1.0.21"
   cli-host: "codex"
   cli-package: "vmake-labs-cli"
   cli-bin: "vmake"
