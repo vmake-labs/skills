@@ -1,7 +1,7 @@
 # Vmake Labs Skills
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Tested CLI version](https://img.shields.io/badge/CLI-0.1.14-green.svg)](https://www.npmjs.com/package/vmake-labs-cli)
+[![CLI installation tag](https://img.shields.io/badge/CLI-latest-green.svg)](https://www.npmjs.com/package/vmake-labs-cli)
 [![Available skills](https://img.shields.io/badge/skills-7-blueviolet.svg)](#choose-a-skill)
 [![Supported agent](https://img.shields.io/badge/agent-Codex%20%2B%20Claude%20Code-000000.svg)](#quick-start)
 [![Feedback](https://img.shields.io/badge/feedback-Issues-5865F2?logo=github&logoColor=white)](https://github.com/vmake-labs/skills/issues/new/choose)
@@ -54,10 +54,12 @@ npx skills add vmake-labs/skills --skill '*' -a codex -y
 
 ### 2. Set up the CLI
 
-The skills use a separate CLI to process media. Run `vmake --version` first. Skip the npm installation if you already have a compatible version. These skills target `0.1.14` and support versions from `0.1.11` up to (but excluding) `0.2.0`.
+Each skill checks npm for the latest stable Vmake Labs CLI that meets its minimum version. On first use, the setup script can install the CLI globally or update an existing npm global installation. If the lookup fails, the skill can still use a compatible local CLI. If none is installed, check your network and npm registry before retrying.
+
+To install the CLI manually and sign in, run the following commands.
 
 ```sh
-npm install -g --include=optional vmake-labs-cli@0.1.14
+npm install -g --include=optional vmake-labs-cli@latest
 vmake auth login
 vmake auth status --check
 ```

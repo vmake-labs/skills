@@ -18,7 +18,7 @@ function yaml(file, text) {
   }
 }
 
-function checkSkill(files, name, cli) {
+function checkSkill(files, name) {
   const dir = `skills/${name}`;
   const file = dir + "/SKILL.md";
   const match = files.get(file)?.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -29,11 +29,14 @@ function checkSkill(files, name, cli) {
     `${file}: invalid description`);
   const meta = data.metadata;
   check(semver.valid(meta?.version), `${file}: invalid skill version`);
-  check(meta["cli-host"] === "codex" && meta["cli-package"] === "vmake-labs-cli" && meta["cli-bin"] === "vmake"
+  check(!Object.hasOwn(meta, "cli-host"), `${file}: remove cli-host from shared skill metadata`);
+  check(meta["cli-package"] === "vmake-labs-cli" && meta["cli-bin"] === "vmake"
     && typeof meta["cli-command-ids"] === "string"
     && /^[a-z0-9-]+(,[a-z0-9-]+)*$/.test(meta["cli-command-ids"]), `${file}: invalid CLI metadata`);
-  check(meta["cli-tested-version"] === cli && meta["cli-compatible-range"]?.trim()
-    && semver.satisfies(cli, meta["cli-compatible-range"]), `${file}: incompatible CLI version or range`);
+  const setup = files.get(dir + "/scripts/ensure-cli.mjs");
+  const minimum = setup?.match(/^\s+minimumVersion: "([^"]+)",$/m)?.[1];
+  check(minimum && semver.valid(minimum) === minimum && !semver.prerelease(minimum)
+    && meta["cli-compatible-range"] === `>=${minimum}`, `${file}: incompatible CLI minimum or range`);
   const agent = dir + "/agents/openai.yaml";
   const ui = yaml(agent, files.get(agent))?.interface;
   check(ui?.display_name?.trim() && ui.short_description?.trim(), `${agent}: missing display metadata`);
@@ -81,12 +84,12 @@ function checkLinks(files) {
   return { catalog, badges };
 }
 
-function checkBadges(badges, license, cli, count) {
+function checkBadges(badges, license, count) {
   const id = license?.match(/^(\S+) License\r?\n/)?.[1];
   check(id, "LICENSE: expected a license name on the first line");
   const expected = [
     ["license", id, "LICENSE"],
-    ["CLI", cli, "https://www.npmjs.com/package/vmake-labs-cli"],
+    ["CLI", "latest", "https://www.npmjs.com/package/vmake-labs-cli"],
     ["skills", count, "#choose-a-skill"],
     ["agent", "Codex%20%2B%20Claude%20Code", "#quick-start"],
     ["feedback", "Issues", "https://github.com/vmake-labs/skills/issues/new/choose"],
@@ -152,14 +155,13 @@ export function validate(root) {
   const files = publicFiles(root);
   const names = readdirSync(path.join(root, "skills")).sort();
   const readme = files.get("README.md");
-  const cli = readme?.match(/vmake-labs-cli@([\d.]+)/)?.[1];
-  check(semver.valid(cli), "README.md: missing CLI install version");
+  check(readme?.includes("npm install -g --include=optional vmake-labs-cli@latest"), "README.md: expected CLI install using latest");
   check(names.length, "No skills found");
-  for (const name of names) checkSkill(files, name, cli);
+  for (const name of names) checkSkill(files, name);
   const catalog = names.join();
   const links = checkLinks(files);
   check(links.catalog.sort().join() === catalog, "README.md: stale skill catalog");
-  checkBadges(links.badges, files.get("LICENSE"), cli, names.length);
+  checkBadges(links.badges, files.get("LICENSE"), names.length);
   checkMarketplace(files, readme);
   checkForms(files, catalog);
   return names;

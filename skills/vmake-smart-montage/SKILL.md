@@ -1,23 +1,21 @@
 ---
 name: "vmake-smart-montage"
 description: "Turn 1-20 images, videos, or mixed inputs into a coherent video. Use for travel, visits, daily vlogs, talking-head montages, or product stories; image-only input is supported. Analyze and present the plan first, then generate after confirmation."
-compatibility: "Requires Node.js 20.3+, npm, network access, a Vmake Labs account and the vmake-labs-cli npm package."
+compatibility: "Requires Node.js 20.3+, npm, network access and a Vmake Labs account; installs the vmake-labs-cli npm package globally and keeps it updated to npm latest."
 metadata:
-  version: "1.0.19"
-  cli-host: "codex"
+  version: "1.0.20"
   cli-package: "vmake-labs-cli"
   cli-bin: "vmake"
-  cli-tested-version: "0.1.14"
-  cli-compatible-range: ">=0.1.11 <0.2.0"
+  cli-compatible-range: ">=0.1.11"
   cli-command-ids: "mixed-cut-analyze,mixed-cut-generate"
 ---
 # Smart montage
 
 ## Capability and preparation
 
-Use `mixed-cut analyze / generate` to interpret media and the creative goal, arrange visuals and pacing, and generate after plan confirmation. Requires `vmake-labs-cli`, targeting version `0.1.14`, compatible with `>=0.1.11 <0.2.0`.
+Use `mixed-cut analyze / generate` to interpret media and the creative goal, arrange visuals and pacing, and generate after plan confirmation. Requires `vmake-labs-cli`; the setup script follows npm latest and enforces the minimum version.
 
-Read [CLI setup](references/platform.md) before the first invocation. Check the version and both `mixed-cut analyze --help` and `mixed-cut generate --help`. Query the relevant `vmake contracts` entries when JSON fields or media limits are unclear. For talking-head plan edits, read [generation answers](references/answer.md); for output, interaction, or errors, read [runtime and recovery](references/runtime.md).
+Read [CLI setup](references/platform.md) and run its [setup script](scripts/ensure-cli.mjs) before the first invocation. Check both `mixed-cut analyze --help` and `mixed-cut generate --help`. Query the relevant `vmake contracts` entries when JSON fields or media limits are unclear. For talking-head plan edits, read [generation answers](references/answer.md); for output, interaction, or errors, read [runtime and recovery](references/runtime.md).
 
 Follow the [sign-in flow](references/platform.md#sign-in-before-submission): check process status first; only while authorization is pending, display the clickable link in chat before waiting on the original process.
 

@@ -12,7 +12,7 @@ Validation and tests work offline once dependencies are installed. Run `npm run 
 
 ## What the checks cover
 
-- **Validate** checks the skill names, descriptions, individual versions, Codex metadata, CLI compatibility, the Claude Code [marketplace](../.claude-plugin/marketplace.json) and its README command and local Markdown links, including heading anchors. Each reference must be reachable from its own `SKILL.md`. The README catalog and issue dropdowns must match the skill directories.
+- **Validate** checks the skill names, descriptions, individual versions, Codex metadata, CLI compatibility, the Claude Code [marketplace](../.claude-plugin/marketplace.json) and its README command and local Markdown links, including heading anchors. Codex and Claude Code use the same CLI package. Remove `cli-host` from older `SKILL.md` files before running `npm run validate`. Validation rejects that field and still checks the package, executable, minimum version and command IDs. Each reference must be reachable from its own `SKILL.md`. The README catalog and issue dropdowns must match the skill directories.
 - **Public content** checks the working tree, including documentation, templates and workflows. It skips the root `.git` and `node_modules` directories. It rejects symlinks, sensitive filenames, common credential patterns, private addresses, development endpoints, user paths and unexpected binary content. PNG icons have a limited set of permitted chunks. Review the diff manually too. Pattern checks cannot identify every secret or inspect image pixels or Git history.
 - **Tests** exercise invalid input in disposable copies of the published files.
 - **Install** lists the available skills, installs the README example on its own and installs the complete set for Codex and Claude Code in separate projects. It compares installed files byte for byte with this checkout. Temporary projects are removed on exit.
@@ -22,10 +22,10 @@ If validation reports a potential secret, inspect the indicated file privately a
 
 ## README badges and repository details
 
-Run `npm run validate` after editing the [README](../README.md). Update its five static Shields.io badges when the catalog, CLI or license changes.
+Run `npm run validate` after editing the [README](../README.md). Update its five static Shields.io badges when the catalog, CLI installation tag or license changes.
 
 - `skills` counts the directories under `skills/`. Keep the catalog and both issue dropdowns in sync.
-- `CLI` shows the version tested by every skill. It must match `cli-tested-version` and the README installation command. Each skill keeps its own content version.
+- `CLI` shows the npm installation tag `latest`. The README installation command uses the same tag. Each skill declares its own minimum stable CLI version in `cli-compatible-range` and the matching `minimumVersion` in `scripts/ensure-cli.mjs`. Compatible CLI releases require no skill edits.
 - `license` uses the name on the first line of [LICENSE](../LICENSE). The agent and feedback badges point to the shared quick start and the issue chooser.
 
 Validation checks for one linked badge per label and verifies each value and destination offline. View run results on the [Actions page](https://github.com/vmake-labs/skills/actions).

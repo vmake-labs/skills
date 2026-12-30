@@ -1,14 +1,12 @@
 ---
 name: "vmake-video-remove-subtitle"
 description: "Remove burned-in subtitles or text overlays from a video and repair the covered frames. Use when the user asks to remove video subtitles or clean up text in the picture. Not for adding or restyling captions, or for images."
-compatibility: "Requires Node.js 20.3+, npm, network access, a Vmake Labs account and the vmake-labs-cli npm package."
+compatibility: "Requires Node.js 20.3+, npm, network access and a Vmake Labs account; installs the vmake-labs-cli npm package globally and keeps it updated to npm latest."
 metadata:
-  version: "1.0.20"
-  cli-host: "codex"
+  version: "1.0.21"
   cli-package: "vmake-labs-cli"
   cli-bin: "vmake"
-  cli-tested-version: "0.1.14"
-  cli-compatible-range: ">=0.1.11 <0.2.0"
+  cli-compatible-range: ">=0.1.11"
   cli-command-ids: "tool-video-remove-auto"
 ---
 # Remove video subtitles
@@ -17,9 +15,9 @@ metadata:
 
 Use video-remove-auto for subtitle removal. The service automatically identifies the content to remove and repairs the frames. Proceed within the existing authorization when the input and goal are clear. Preserve the original for comparison; check the setup reference for requests to preserve elements or control regions.
 
-Use parameters supported by the current CLI; consult help or contracts for details. Requires `vmake-labs-cli`, targeting version `0.1.14`, compatible with `>=0.1.11 <0.2.0`.
+Use parameters supported by the current CLI; consult help or contracts for details. Requires `vmake-labs-cli`; the setup script follows npm latest and enforces the minimum version.
 
-Before the first invocation, read [CLI setup](references/platform.md), resolve the executable, and check its version and `tool video-remove-auto --help`. If JSON fields or media limits are unclear, query the relevant `vmake contracts` entry. For output parsing, service questions, or interrupted execution, read [runtime and recovery](references/runtime.md).
+Before the first invocation, read [CLI setup](references/platform.md), run its [setup script](scripts/ensure-cli.mjs), and check `tool video-remove-auto --help`. If JSON fields or media limits are unclear, query the relevant `vmake contracts` entry. For output parsing, service questions, or interrupted execution, read [runtime and recovery](references/runtime.md).
 
 Follow the [sign-in flow](references/platform.md#sign-in-before-submission): check process status first; only while authorization is pending, display the clickable link in chat before waiting on the original process.
 

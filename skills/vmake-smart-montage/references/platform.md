@@ -4,31 +4,43 @@ Read this file before the first invocation. Use the current host's terminal. The
 
 ## Resolve the command
 
-1. On macOS/Linux, use `command -v vmake`; on Windows PowerShell, use `Get-Command vmake.cmd`. Resolve the executable to its installed package and check that the package.json name is `vmake-labs-cli`; the public package name and version do not distinguish host builds. Keep using the same resolved executable. Examples use `vmake`; substitute `vmake.cmd` on Windows and pass paths with spaces as individual arguments.
-2. Check `--version` and the requested command's `--help`, including supported file parameters. For remote inputs, also check `download --help`. Check optional parameter-file and validation flags only when needed. Compare versions numerically and require a stable release.
-3. If the command is absent or incompatible, stop submission and explain: "This Skill requires the vmake-labs-cli npm package. Importing a Skill does not install the CLI." Reuse a compatible existing installation.
+Before the first invocation in the current environment, say that the CLI will be checked, and installed or updated when it is missing or older than npm latest. Then run the bundled setup script:
+
+```bash
+node "<absolute path to this Skill>/scripts/ensure-cli.mjs"
+```
+
+Replace the placeholder with the actual Skill directory; do not rely on the working directory or this repository. Preparing the CLI is part of this Skill's default flow, so an authorized task needs no separate install or update question. Follow any network or file-write approval the host requests. If the user forbids installing or updating, add `--check-only`, which only verifies the existing entry: it returns `CLI_MISSING` when the CLI is absent, `update` with `from` and `to` when a compatible update is available, and `CLI_UPDATE_REQUIRED` when that update is needed to meet the minimum. If neither version meets the minimum, it returns `CLI_INCOMPATIBLE`. If the user allows only a project installation, follow [Install for standalone use](#install-for-standalone-use).
+
+Script behavior:
+
+1. Requires Node.js 20.3+. Prefers `vmake` on PATH (`vmake.cmd` or `vmake.exe` on Windows), otherwise reuses an entry in the npm global prefix so an unrefreshed PATH does not cause a second installation. The entry must belong to `vmake-labs-cli`.
+2. Queries latest through the configured npm registry with `npm view vmake-labs-cli@latest version --prefer-online`. When the entry is this package's npm global installation and latest is newer and compatible, runs `npm install --global --include=optional vmake-labs-cli@<latest> --no-fund --no-audit`, including across minor versions. It never downgrades.
+3. If the CLI is missing, installs only a compatible stable latest. Setup stops with `LATEST_UNAVAILABLE` if a stable latest cannot be resolved or `CLI_INCOMPATIBLE` if it is below the minimum. It never installs Node.js or npm. `ffprobe` comes from the CLI's npm dependencies, so keep optional dependencies.
+4. When latest cannot be queried, the update fails, or the entry is outside the npm global prefix (a project, another prefix, or another package manager), it keeps the existing CLI and explains why in `warning`. The existing CLI must be a stable release at or above the script's minimum version; otherwise it returns `CLI_INCOMPATIBLE` and stops.
+5. An entry from another package returns `CLI_TARGET_MISMATCH` and is never overwritten. Install into a separate directory with `npm install --prefix <directory> --include=optional vmake-labs-cli@latest`, then pass that directory's `node_modules/.bin/vmake` to `--cli` as an absolute path.
+6. Each probe or query waits up to 15 seconds and an installation up to 180 seconds. If a missing CLI cannot be installed, stop submission and report the actual error. Do not loop installations, add sudo, or change the registry.
+
+Stdout carries one JSON object and progress goes to stderr. Continue only with exit code 0 and `ok: true`. `status` is `ready`, `installed`, or `updated`; `version` is the actual version; `latest` is the query result, or `null` when unavailable; `previousVersion` follows an update. When `warning` is present, state in one sentence why no update happened and continue. Keep `entry.command` and `entry.args`, and call `entry.command` + `entry.args` + business arguments as separate arguments, never as a shell string. Examples use `vmake` for this verified entry, even when the global bin is not on PATH.
+
+Check the requested command's `--help`, including supported file parameters. For remote inputs, also check `download --help`. Check optional parameter-file and validation flags only when needed. Reuse the result within the same environment and task; check again when the environment changes or the entry stops working.
 
 ## Install for standalone use
 
-The source targets CLI version `0.1.14`, compatible with `>=0.1.11 <0.2.0`. Use that exact version when preparing an installation; availability in a registry must be checked separately.
+These skills support Codex and Claude Code through the Vmake Labs CLI. Importing a Skill does not install the CLI; the setup script above does. To use an existing or project installation instead, verify only that entry:
 
 ```bash
-npm i -g --include=optional vmake-labs-cli@0.1.14
-vmake --version
-vmake --help
+node "<absolute path to this Skill>/scripts/ensure-cli.mjs" --cli "<absolute path to the vmake executable>"
 ```
 
-These skills support Codex and Claude Code through the Vmake Labs CLI. If an older installation already uses the `vmake` command, use a separate installation directory and its absolute executable; do not overwrite it. If the user chooses a project-local installation, run these commands in that project:
+If the user chooses a project installation, run these commands in that project:
 
 ```bash
-npm i --include=optional vmake-labs-cli@0.1.14
+npm i --include=optional vmake-labs-cli@latest
 ./node_modules/.bin/vmake --version
-./node_modules/.bin/vmake --help
 ```
 
-A project installation does not add `vmake` to the global PATH. Use the absolute path to its `node_modules/.bin/vmake` thereafter. On Windows use `node_modules\.bin\vmake.cmd`, for example `& .\node_modules\.bin\vmake.cmd --version`.
-
-After installation, check the entry point and command again. Install or upgrade when environment preparation is authorized; otherwise provide the installation instructions. If the exact version is unavailable, report the failure and check the intended registry. Do not substitute `@latest`, add sudo, change the registry, or repeatedly retry installation.
+A project installation does not add `vmake` to the global PATH. Pass the absolute path to its `node_modules/.bin/vmake` to `--cli`; on Windows use `node_modules\.bin\vmake.cmd`. `--cli` neither queries latest nor updates; rerun the install command in that project to update. A missing or incompatible `--cli` path fails without falling back to installation.
 
 ## Look up parameters as needed
 

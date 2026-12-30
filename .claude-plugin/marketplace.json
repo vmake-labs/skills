@@ -10,7 +10,7 @@
     {
       "name": "vmake-cli",
       "source": "./skills",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Enhance images and videos, remove watermarks and burned-in subtitles, add animated captions, and create montages with the Vmake Labs CLI.",
       "skills": [
         "./"
